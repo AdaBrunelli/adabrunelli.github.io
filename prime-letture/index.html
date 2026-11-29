@@ -172,8 +172,8 @@ h2.st{font-size:27px;line-height:1.1;margin:0 0 12px;text-wrap:balance;font-weig
 <body>
 <main id="app" aria-live="polite"></main>
 
-<script src="data.js"></script>
-<script src="audio.js?v=leda1"></script>
+<script src="data.js?v=v6"></script>
+<script src="audio.js?v=leda2"></script>
 <script>
 (function(){
 "use strict";
@@ -245,7 +245,7 @@ function pad2(n){return String(n).padStart(2,"0");}
 function tempi(n){return (window.AUDIO&&window.AUDIO[n])||null;}
 function pesi(ws){return ws.map(function(w){return w.textContent.replace(/[«»"!?.,:;]/g,"").length+2;});}
 function parolaAl(ws,seg,t){if(!ws.length)return null;var p=pesi(ws),tot=p.reduce(function(a,b){return a+b;},0),x=(t-seg[0])/Math.max(0.1,seg[1]-seg[0])*tot,acc=0;for(var i=0;i<ws.length;i++){acc+=p[i];if(x<acc)return ws[i];}return ws[ws.length-1];}
-function nuovoAudio(n){var a=new Audio("audio/storia"+pad2(n)+".aac");a.preload="auto";try{a.preservesPitch=true;}catch(e){}return a;}
+function nuovoAudio(n){var a=new Audio("audio/storia"+pad2(n)+".aac?v=2");a.preload="auto";try{a.preservesPitch=true;}catch(e){}return a;}
 function avviaAudio(n){
  ferma();var T=tempi(n),tok=L.tok,rr=righe(),a=nuovoAudio(n);
  a.playbackRate=S.lento?0.8:1;L.audio=a;L.on=true;aggiornaPlay();
